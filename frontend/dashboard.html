@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - HabitSync</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome to Your Habit Dashboard</h2>
+    <p>Track and manage your habits efficiently!</p>
+
+    <div class="button-group">
+      <button onclick="location.href='add-habit.html'">Add New Habit</button>
+      <button onclick="location.href='view-habits.html'">View All Habits</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <script>
+    function logout() {
+      // Clear auth data if stored (e.g., localStorage)
+      alert('Logged out');
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

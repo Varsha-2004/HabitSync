@@ -1,0 +1,10 @@
+const express = require('express');
+const { createHabit, getHabits, checkinHabit, getStats } = require('../controllers/habitController');
+const auth = require('../middleware/authMiddleware');
+const router = express.Router();
+router.use(auth);
+router.post('/', createHabit);
+router.get('/', getHabits);
+router.post('/:id/checkin', checkinHabit);
+router.get('/:id/stats', getStats);
+module.exports = router;
