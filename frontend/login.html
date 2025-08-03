@@ -23,18 +23,28 @@
       const formData = new FormData(this);
       const data = Object.fromEntries(formData.entries());
 
-      const res = await fetch('http://localhost:5000/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
+      try {
+        const res = await fetch('http://localhost:5000/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
 
-      const result = await res.json();
-      if (res.ok) {
-        alert('Login successful');
-        // You can redirect to dashboard here
-      } else {
-        alert(result.error);
+        const result = await res.json();
+
+        if (res.ok) {
+          alert('Login successful');
+          // ✅ Store token in localStorage
+          localStorage.setItem('token', result.token);
+
+          // ✅ Redirect to dashboard.html
+          window.location.href = 'dashboard.html';
+        } else {
+          alert(result.error || 'Login failed');
+        }
+      } catch (error) {
+        console.error('Login error:', error);
+        alert('Something went wrong. Please try again.');
       }
     });
   </script>

@@ -12,16 +12,24 @@
     <p>Track and manage your habits efficiently!</p>
 
     <div class="button-group">
-      <button onclick="location.href='add-habit.html'">Add New Habit</button>
-      <button onclick="location.href='view-habits.html'">View All Habits</button>
-      <button onclick="logout()">Logout</button>
+      <button onclick="location.href='add-habit.html'">➕ Add New Habit</button>
+      <button onclick="location.href='view-habits.html'">📋 View All Habits</button>
+      <button onclick="logout()">🚪 Logout</button>
     </div>
   </div>
 
   <script>
+    // ✅ Redirect to login if not logged in
+    const token = localStorage.getItem('token');
+    if (!token) {
+      alert("You must be logged in to access the dashboard.");
+      window.location.href = "login.html";
+    }
+
+    // ✅ Logout function
     function logout() {
-      // Clear auth data if stored (e.g., localStorage)
-      alert('Logged out');
+      localStorage.removeItem('token'); // Clear token
+      alert('You have been logged out.');
       window.location.href = 'login.html';
     }
   </script>

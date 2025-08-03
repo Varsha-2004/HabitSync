@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>View Habits</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Your Habits</h1>
+    <ul id="habitList">Loading habits...</ul>
+    <a href="dashboard.html">← Back to Dashboard</a>
+  </div>
+
+  <script>
+    async function loadHabits() {
+      try {
+        const response = await fetch('http://localhost:5000/api/habits', {
+          headers: {
+            'Authorization': 'Bearer ' + localStorage.getItem('token')
+          }
+        });
+
+        const habits = await response.json();
+        const habitList = document.getElementById('habitList');
+        habitList.innerHTML = '';
+
+        if (Array.isArray(habits) && habits.length > 0) {
+          habits.forEach(habit => {
+            const li = document.createElement('li');
+            li.textContent = `${habit.habit} - ${new Date(habit.date).toLocaleDateString()}`;
+            habitList.appendChild(li);
+          });
+        } else {
+          habitList.innerHTML = '<li>No habits found.</li>';
+        }
+      } catch (error) {
+        console.error('Error loading habits:', error);
+        document.getElementById('habitList').innerHTML = '<li>Error loading habits.</li>';
+      }
+    }
+
+    window.onload = loadHabits;
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Habit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Add New Habit</h1>
+    <form id="habitForm">
+      <input type="text" id="habit" placeholder="Enter Habit Name" required />
+      <input type="date" id="date" required />
+      <button type="submit">Add Habit</button>
+    </form>
+    <a href="dashboard.html">← Back to Dashboard</a>
+  </div>
+
+  <script>
+    document.getElementById('habitForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const habit = document.getElementById('habit').value.trim();
+      const date = document.getElementById('date').value;
+
+      if (!habit || !date) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:5000/api/habits', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + localStorage.getItem('token')
+          },
+          body: JSON.stringify({ habit, date })
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+          alert('Habit added successfully!');
+          document.getElementById('habitForm').reset();
+        } else {
+          alert(data.error || 'Failed to add habit.');
+        }
+      } catch (error) {
+        console.error(error);
+        alert('Server error while adding habit.');
+      }
+    });
+  </script>
+</body>
+</html>
